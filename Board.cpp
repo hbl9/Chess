@@ -1,6 +1,11 @@
 #include "Board.h"
 #include "Figure.h"
 #include "Rook.h"
+#include "Knight.h"
+#include "Bishop.h"
+#include "Queen.h"
+#include "King.h"
+#include "Pawn.h"
 #include <algorithm>
 
 Board::~Board() { for (Figure* figure : _board) delete figure; }
@@ -19,6 +24,23 @@ void Board::InitChess()
 	_board[7] = new Rook(7, 0, Team::Black);
 	_board[56] = new Rook(0, 7, Team::White);
 	_board[63] = new Rook(7, 7, Team::White);
+	_board[1] = new Knight(1, 0, Team::Black);
+	_board[6] = new Knight(6, 0, Team::Black);
+	_board[57] = new Knight(1, 7, Team::White);
+	_board[62] = new Knight(6, 7, Team::White);
+	_board[2] = new Bishop(2, 0, Team::Black);
+	_board[5] = new Bishop(5, 0, Team::Black);
+	_board[58] = new Bishop(2, 7, Team::White);
+	_board[61] = new Bishop(5, 7, Team::White);
+	_board[3] = new Queen(3, 0, Team::Black);
+	_board[59] = new Queen(3, 7, Team::White);
+	_board[4] = new King(4, 0, Team::Black);
+	_board[60] = new King(4, 7, Team::White);
+	for (int i = 0; i < 8; i++)
+	{
+		_board[8 + i] = new Pawn(i, 1, Team::Black);
+		_board[48 + i] = new Pawn(i, 6, Team::White);
+	}
 }
 
 void Board::HandleEvent(sf::Event& event, sf::RenderWindow& window)
@@ -42,7 +64,10 @@ void Board::HandleEvent(sf::Event& event, sf::RenderWindow& window)
 			{
 				if (_selectedFigure->Goto(_board, _widthCountCells, _heightCountCells, cellX, cellY))
 				{
-					// Меняем фигуру на самой доске.
+					Figure* target = _board[cellY * _widthCountCells + cellX];
+					if (target != nullptr && target != _selectedFigure)
+						delete target;
+
 					_board[_selectedY * _widthCountCells + _selectedX] = nullptr;
 					_board[cellY * _widthCountCells + cellX] = _selectedFigure;
 
