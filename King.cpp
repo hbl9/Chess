@@ -37,11 +37,12 @@ std::vector<std::pair<int, int>> King::GetPossibleMoves(const std::vector<Figure
 		for (int x = -1; x <= 1; x++)
 		{
 			int newY = _posY + y, newX = _posX + x;
+			int index = newY * width + newX;
 			if (newY >= 0 && newY < height && newX >= 0 && newX < width)
 			{
-				if (board[newY * width + newX] != nullptr)
+				if (board[index] != nullptr)
 				{
-					if (board[newY * width + newX]->GetTeam() != _team)
+					if (board[index]->GetTeam() != _team && board[index]->GetType() != FigureType::King)
 						moves.push_back({ newX, newY });
 					continue;
 				}
